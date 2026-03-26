@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shri R.M. Patil Multi Speciality Hospital</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy: #0a1628;
+      --teal: #0d6e6e;
+      --teal-light: #14a8a8;
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --cream: #faf7f2;
+      --white: #ffffff;
+      --text-dark: #1a2332;
+      --text-mid: #4a5568;
+      --border: rgba(13,110,110,0.15);
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'DM Sans',sans-serif; background:var(--cream); color:var(--text-dark); overflow-x:hidden; }
+
+    /* NAV */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:100;
+      background:rgba(10,22,40,0.97);
+      backdrop-filter:blur(12px);
+      display:flex; align-items:center; justify-content:space-between;
+      padding:0 5%; height:70px;
+      border-bottom:1px solid rgba(201,168,76,0.3);
+    }
+    .nav-logo { display:flex; align-items:center; gap:12px; }
+    .nav-logo .icon {
+      width:44px; height:44px;
+      background:linear-gradient(135deg,var(--teal),var(--teal-light));
+      border-radius:50%; display:flex; align-items:center; justify-content:center;
+      font-size:22px; box-shadow:0 0 20px rgba(20,168,168,0.4);
+    }
+    .nav-logo .name { font-family:'Cormorant Garamond',serif; font-size:1.15rem; font-weight:700; color:#fff; line-height:1.2; }
+    .nav-logo .sub { font-size:0.62rem; color:var(--gold-light); letter-spacing:0.1em; text-transform:uppercase; font-weight:400; }
+    .nav-links { display:flex; gap:28px; list-style:none; }
+    .nav-links a { text-decoration:none; font-size:0.8rem; font-weight:500; color:rgba(255,255,255,0.7); letter-spacing:0.06em; text-transform:uppercase; transition:color 0.2s; }
+    .nav-links a:hover { color:var(--gold-light); }
+    .nav-cta { background:var(--gold) !important; color:var(--navy) !important; padding:8px 20px; border-radius:4px; font-weight:600 !important; }
+    .nav-cta:hover { background:var(--gold-light) !important; color:var(--navy) !important; }
+
+    /* HERO */
+    .hero {
+      min-height:100vh;
+      background:linear-gradient(135deg,var(--navy) 0%,#0f2044 55%,#0a2a2a 100%);
+      display:flex; align-items:center; padding:110px 5% 70px;
+      position:relative; overflow:hidden;
+    }
+    .hero::before {
+      content:''; position:absolute; top:-150px; right:-150px;
+      width:650px; height:650px;
+      background:radial-gradient(circle,rgba(13,110,110,0.28) 0%,transparent 70%);
+      border-radius:50%;
+    }
+    .hero::after {
+      content:''; position:absolute; bottom:-80px; left:35%;
+      width:480px; height:480px;
+      background:radial-gradient(circle,rgba(201,168,76,0.07) 0%,transparent 70%);
+      border-radius:50%;
+    }
+    .hero-content { position:relative; z-index:2; max-width:620px; }
+    .hero-badge {
+      display:inline-flex; align-items:center; gap:8px;
+      background:rgba(201,168,76,0.12); border:1px solid rgba(201,168,76,0.35);
+      padding:6px 16px; border-radius:100px; margin-bottom:28px;
+    }
+    .hero-badge span { font-size:0.73rem; color:var(--gold-light); font-weight:500; letter-spacing:0.1em; text-transform:uppercase; }
+    .pulse { width:7px; height:7px; background:var(--gold); border-radius:50%; animation:pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.65)} }
+    .hero h1 { font-family:'Cormorant Garamond',serif; font-size:clamp(2.6rem,5vw,4rem); font-weight:700; color:#fff; line-height:1.1; margin-bottom:8px; }
+    .hero h1 em { font-style:italic; color:var(--teal-light); }
+    .hero-marathi { font-family:'Cormorant Garamond',serif; font-size:1.1rem; color:var(--gold-light); margin-bottom:10px; }
+    .hero-motto { font-size:0.8rem; color:rgba(255,255,255,0.45); font-style:italic; padding-left:14px; border-left:2px solid rgba(201,168,76,0.4); margin-bottom:28px; }
+    .hero p { font-size:0.98rem; color:rgba(255,255,255,0.68); line-height:1.75; margin-bottom:40px; max-width:500px; }
+    .hero-btns { display:flex; gap:14px; flex-wrap:wrap; }
+    .btn-p {
+      background:linear-gradient(135deg,var(--teal),var(--teal-light));
+      color:#fff; padding:13px 30px; border-radius:6px; text-decoration:none;
+      font-weight:600; font-size:0.88rem; letter-spacing:0.03em;
+      transition:transform 0.2s,box-shadow 0.2s;
+      box-shadow:0 4px 20px rgba(13,110,110,0.4);
+    }
+    .btn-p:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(13,110,110,0.55); }
+    .btn-o {
+      border:1.5px solid rgba(255,255,255,0.28); color:#fff;
+      padding:13px 30px; border-radius:6px; text-decoration:none;
+      font-weight:500; font-size:0.88rem;
+      transition:border-color 0.2s,background 0.2s;
+    }
+    .btn-o:hover { border-color:var(--gold-light); background:rgba(201,168,76,0.08); }
+
+    /* STATS */
+    .hero-stats {
+      position:absolute; right:5%; top:50%; transform:translateY(-50%);
+      z-index:2; display:grid; grid-template-columns:1fr 1fr; gap:16px;
+    }
+    .stat-card {
+      background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1);
+      border-radius:12px; padding:22px 26px; text-align:center;
+      backdrop-filter:blur(8px);
+      animation:fadeUp 0.6s ease forwards; opacity:0;
+    }
+    .stat-card:nth-child(2),.stat-card:nth-child(4) { margin-top:20px; }
+    .stat-card:nth-child(1){animation-delay:0.2s}
+    .stat-card:nth-child(2){animation-delay:0.4s}
+    .stat-card:nth-child(3){animation-delay:0.6s}
+    .stat-card:nth-child(4){animation-delay:0.8s}
+    @keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+    .stat-card .num { font-family:'Cormorant Garamond',serif; font-size:2.2rem; font-weight:700; color:var(--teal-light); line-height:1; }
+    .stat-card .lbl { font-size:0.68rem; color:rgba(255,255,255,0.55); text-transform:uppercase; letter-spacing:0.08em; margin-top:5px; }
+
+    /* EMERGENCY */
+    .emergency {
+      background:linear-gradient(90deg,#b71c1c,#e53935);
+      padding:14px 5%;
+      display:flex; align-items:center; justify-content:center; gap:18px; flex-wrap:wrap;
+    }
+    .emergency .em-icon { font-size:1.3rem; animation:pulse 1.5s infinite; }
+    .emergency p { color:#fff; font-weight:600; font-size:0.88rem; text-align:center; }
+    .emergency a { color:#ffe082; text-decoration:none; font-weight:700; border-bottom:1px solid rgba(255,224,130,0.5); }
+
+    /* SECTION BASE */
+    section { padding:90px 5%; }
+    .sec-tag { font-size:0.7rem; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; color:var(--teal); display:block; margin-bottom:10px; }
+    .sec-title { font-family:'Cormorant Garamond',serif; font-size:clamp(1.9rem,3vw,2.7rem); font-weight:700; color:var(--navy); line-height:1.2; margin-bottom:14px; }
+    .sec-desc { font-size:0.96rem; color:var(--text-mid); line-height:1.75; max-width:540px; }
+
+    /* SERVICES */
+    .services { background:var(--white); }
+    .sec-header { text-align:center; margin-bottom:56px; }
+    .sec-header .sec-desc { margin:0 auto; }
+    .services-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:22px; max-width:1200px; margin:0 auto; }
+    .svc-card {
+      background:var(--cream); border:1px solid var(--border); border-radius:16px;
+      padding:34px 26px; transition:transform 0.3s,box-shadow 0.3s,border-color 0.3s;
+      position:relative; overflow:hidden;
+    }
+    .svc-card::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:3px;
+      background:linear-gradient(90deg,var(--teal),var(--teal-light));
+      transform:scaleX(0); transform-origin:left; transition:transform 0.3s;
+    }
+    .svc-card:hover { transform:translateY(-6px); box-shadow:0 18px 46px rgba(10,22,40,0.1); border-color:rgba(13,110,110,0.28); }
+    .svc-card:hover::before { transform:scaleX(1); }
+    .svc-icon { font-size:2.2rem; margin-bottom:18px; display:block; }
+    .svc-card h3 { font-family:'Cormorant Garamond',serif; font-size:1.35rem; font-weight:700; color:var(--navy); margin-bottom:9px; }
+    .svc-card p { font-size:0.86rem; color:var(--text-mid); line-height:1.65; }
+    .svc-tag { display:inline-block; margin-top:14px; font-size:0.68rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--teal); background:rgba(13,110,110,0.08); padding:3px 10px; border-radius:100px; }
+
+    /* DOCTORS */
+    .doctors { background:var(--navy); position:relative; overflow:hidden; }
+    .doctors::before { content:''; position:absolute; top:0; right:0; width:50%; height:100%; background:radial-gradient(circle at right top,rgba(13,110,110,0.18),transparent 70%); }
+    .doctors .sec-tag { color:var(--gold-light); }
+    .doctors .sec-title { color:#fff; }
+    .doctors .sec-desc { color:rgba(255,255,255,0.58); }
+    .doctors .sec-header { text-align:left; margin-bottom:56px; }
+    .doctors-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:22px; position:relative; z-index:2; }
+    .doc-card {
+      background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1);
+      border-radius:16px; padding:34px 26px;
+      transition:background 0.3s,border-color 0.3s,transform 0.3s;
+    }
+    .doc-card:hover { background:rgba(255,255,255,0.08); border-color:rgba(20,168,168,0.35); transform:translateY(-4px); }
+    .doc-avatar {
+      width:64px; height:64px; border-radius:50%;
+      background:linear-gradient(135deg,var(--teal),var(--teal-light));
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.6rem; margin-bottom:20px;
+      box-shadow:0 0 20px rgba(20,168,168,0.3);
+    }
+    .doc-reg { font-size:0.66rem; color:rgba(255,255,255,0.35); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:5px; }
+    .doc-card h3 { font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:700; color:#fff; margin-bottom:4px; }
+    .doc-spec { font-size:0.82rem; color:var(--teal-light); font-weight:500; margin-bottom:12px; }
+    .doc-qual { font-size:0.75rem; color:rgba(255,255,255,0.45); line-height:1.55; }
+    .doc-divider { width:36px; height:2px; background:var(--gold); border-radius:2px; margin:14px 0; }
+
+    /* WHY */
+    .why { background:var(--cream); }
+    .why-inner { display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center; }
+    .why-visual {
+      background:linear-gradient(135deg,var(--teal),var(--navy));
+      border-radius:24px; padding:50px 40px;
+      display:grid; grid-template-columns:1fr 1fr; gap:20px;
+    }
+    .why-item { background:rgba(255,255,255,0.08); border-radius:12px; padding:22px; }
+    .why-item .ic { font-size:1.8rem; margin-bottom:10px; }
+    .why-item h4 { font-family:'Cormorant Garamond',serif; font-size:1.05rem; font-weight:700; color:#fff; margin-bottom:5px; }
+    .why-item p { font-size:0.75rem; color:rgba(255,255,255,0.6); line-height:1.55; }
+    .why-list { list-style:none; margin-top:24px; }
+    .why-list li { display:flex; align-items:flex-start; gap:12px; margin-bottom:18px; font-size:0.92rem; color:var(--text-mid); line-height:1.6; }
+    .why-list li::before { content:'✓'; color:var(--teal); font-weight:700; font-size:1rem; flex-shrink:0; margin-top:1px; }
+
+    /* CONTACT */
+    .contact { background:var(--navy); }
+    .contact .sec-tag { color:var(--gold-light); }
+    .contact .sec-title { color:#fff; }
+    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:50px; margin-top:50px; align-items:start; }
+    .contact-info { display:flex; flex-direction:column; gap:24px; }
+    .contact-item { display:flex; gap:16px; align-items:flex-start; }
+    .c-icon { width:46px; height:46px; background:rgba(13,110,110,0.25); border:1px solid rgba(20,168,168,0.25); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0; }
+    .contact-item h4 { font-size:0.72rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold-light); margin-bottom:5px; }
+    .contact-item p, .contact-item a { font-size:0.9rem; color:rgba(255,255,255,0.7); text-decoration:none; line-height:1.6; }
+    .contact-item a:hover { color:var(--teal-light); }
+    .contact-form { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); border-radius:16px; padding:36px; }
+    .contact-form h3 { font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:700; color:#fff; margin-bottom:24px; }
+    .form-group { margin-bottom:18px; }
+    .form-group label { display:block; font-size:0.73rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-bottom:7px; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width:100%; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12);
+      border-radius:8px; padding:12px 16px; color:#fff; font-size:0.9rem;
+      font-family:'DM Sans',sans-serif; transition:border-color 0.2s; outline:none;
+    }
+    .form-group input:focus,.form-group select:focus,.form-group textarea:focus { border-color:var(--teal-light); }
+    .form-group select option { background:var(--navy); }
+    .form-group textarea { resize:vertical; min-height:100px; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .submit-btn {
+      width:100%; background:linear-gradient(135deg,var(--teal),var(--teal-light));
+      color:#fff; border:none; padding:14px; border-radius:8px;
+      font-size:0.9rem; font-weight:600; cursor:pointer;
+      transition:opacity 0.2s,transform 0.2s; font-family:'DM Sans',sans-serif;
+    }
+    .submit-btn:hover { opacity:0.88; transform:translateY(-1px); }
+
+    /* FOOTER */
+    footer { background:#060e1c; padding:50px 5% 28px; border-top:1px solid rgba(201,168,76,0.2); }
+    .footer-top { display:grid; grid-template-columns:2fr 1fr 1fr; gap:50px; margin-bottom:40px; }
+    .footer-brand .fname { font-family:'Cormorant Garamond',serif; font-size:1.4rem; font-weight:700; color:#fff; margin-bottom:4px; }
+    .footer-brand .fsub { font-size:0.7rem; color:var(--gold-light); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:14px; }
+    .footer-brand p { font-size:0.82rem; color:rgba(255,255,255,0.45); line-height:1.7; }
+    .footer-col h4 { font-size:0.72rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold-light); margin-bottom:16px; }
+    .footer-col ul { list-style:none; }
+    .footer-col ul li { margin-bottom:10px; }
+    .footer-col ul li a { font-size:0.83rem; color:rgba(255,255,255,0.5); text-decoration:none; transition:color 0.2s; }
+    .footer-col ul li a:hover { color:var(--teal-light); }
+    .footer-bottom { border-top:1px solid rgba(255,255,255,0.07); padding-top:22px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+    .footer-bottom p { font-size:0.76rem; color:rgba(255,255,255,0.3); }
+
+    /* RESPONSIVE */
+    @media(max-width:900px){
+      .hero-stats{display:none;}
+      .why-inner{grid-template-columns:1fr;}
+      .contact-grid{grid-template-columns:1fr;}
+      .footer-top{grid-template-columns:1fr;}
+      .nav-links{display:none;}
+    }
+    @media(max-width:600px){
+      .form-row{grid-template-columns:1fr;}
+      .why-visual{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="icon">🏥</div>
+    <div>
+      <div class="name">Shri R.M. Patil Hospital</div>
+      <div class="sub">Multi Speciality &amp; Trauma Care</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#doctors">Doctors</a></li>
+    <li><a href="#why">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-cta">Book Appointment</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge"><div class="pulse"></div><span>Multi Speciality &amp; Trauma Care</span></div>
+    <h1>Shri R.M. Patil<br><em>Multi Speciality</em><br>Hospital</h1>
+    <p class="hero-marathi">श्री आर.एम.पाटील मल्टिस्पेशालिटी हॉस्पिटल अँड ट्रॉमा केअर</p>
+    <p class="hero-motto">ॐ सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः</p>
+    <p>A trusted multi-speciality hospital providing world-class orthopaedic, obstetric, dental, and general medical care — with 24×7 normal delivery, C-section, bone surgery, and dental surgery services.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-p">📅 Book Appointment</a>
+      <a href="tel:02381299133" class="btn-o">📞 Call Now</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-card"><div class="num">24×7</div><div class="lbl">Emergency Care</div></div>
+    <div class="stat-card"><div class="num">4+</div><div class="lbl">Specialist Doctors</div></div>
+    <div class="stat-card"><div class="num">100%</div><div class="lbl">Dedicated Care</div></div>
+    <div class="stat-card"><div class="num">∞</div><div class="lbl">Patient Trust</div></div>
+  </div>
+</section>
+
+<!-- EMERGENCY BANNER -->
+<div class="emergency">
+  <span class="em-icon">🚨</span>
+  <p>24×7 Emergency &amp; Accident Care — Call anytime:
+    <a href="tel:02381299133">02381-299133</a> &nbsp;|&nbsp;
+    <a href="tel:9421762599">94217 62599</a>
+  </p>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="sec-header">
+    <span class="sec-tag">Our Specialities</span>
+    <h2 class="sec-title">Comprehensive Healthcare Under One Roof</h2>
+    <p class="sec-desc">From emergency trauma care to planned surgeries, our team of specialists is equipped to handle all your medical needs with precision and compassion.</p>
+  </div>
+  <div class="services-grid">
+    <div class="svc-card">
+      <span class="svc-icon">🦴</span>
+      <h3>Orthopaedics</h3>
+      <p>Expert diagnosis and surgical treatment of bone, joint, and musculoskeletal conditions. Specialising in fractures, joint replacement, and trauma surgery.</p>
+      <span class="svc-tag">Bone Surgery</span>
+    </div>
+    <div class="svc-card">
+      <span class="svc-icon">🤱</span>
+      <h3>Obstetrics &amp; Gynaecology</h3>
+      <p>Complete maternal and women's health care including normal deliveries, C-sections, and comprehensive gynaecological treatments by expert specialists.</p>
+      <span class="svc-tag">24×7 Delivery</span>
+    </div>
+    <div class="svc-card">
+      <span class="svc-icon">🦷</span>
+      <h3>Dental Surgery</h3>
+      <p>Advanced dental and oral surgical care including extractions, root canals, implants, and corrective dental procedures in a fully equipped dental unit.</p>
+      <span class="svc-tag">Dental Surgery</span>
+    </div>
+    <div class="svc-card">
+      <span class="svc-icon">🩺</span>
+      <h3>General Medicine</h3>
+      <p>Experienced general physician providing diagnosis and management of a wide range of medical conditions, infections, chronic diseases, and wellness care.</p>
+      <span class="svc-tag">General Physician</span>
+    </div>
+    <div class="svc-card">
+      <span class="svc-icon">🚑</span>
+      <h3>Trauma &amp; Accident Care</h3>
+      <p>Fully equipped trauma centre handling road accidents, emergency injuries, and critical care with immediate medical intervention round the clock.</p>
+      <span class="svc-tag">24×7 Trauma</span>
+    </div>
+    <div class="svc-card">
+      <span class="svc-icon">🏥</span>
+      <h3>Prasuti Griha</h3>
+      <p>A dedicated maternity home providing safe, comfortable, and expert-supervised childbirth in a caring environment for mothers and newborns.</p>
+      <span class="svc-tag">Maternity Home</span>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTORS -->
+<section class="doctors" id="doctors">
+  <div class="sec-header doctors-header">
+    <span class="sec-tag">Our Specialists</span>
+    <h2 class="sec-title">Meet Our Expert Doctors</h2>
+    <p class="sec-desc">Our team of highly qualified and experienced doctors are committed to delivering personalised, evidence-based healthcare.</p>
+  </div>
+  <div class="doctors-grid">
+    <div class="doc-card">
+      <div class="doc-avatar">🦴</div>
+      <div class="doc-reg">Reg. No. 2008/10/3539</div>
+      <h3>Dr. Rohan Patil</h3>
+      <div class="doc-spec">Consultant Orthopaedician</div>
+      <div class="doc-divider"></div>
+      <div class="doc-qual">MBBS MD · D.Ortho · DNB (Ortho)<br>Specialised in bone &amp; joint surgery, fracture management, and trauma orthopaedics.</div>
+    </div>
+    <div class="doc-card">
+      <div class="doc-avatar">🤱</div>
+      <div class="doc-reg">Reg. No. 2022/12/9582</div>
+      <h3>Dr. Rahul Patil</h3>
+      <div class="doc-spec">Consultant Obgy Specialist</div>
+      <div class="doc-divider"></div>
+      <div class="doc-qual">MBBS MD · DNB (Obs &amp; Gyn)<br>Expert in obstetrics, normal &amp; surgical deliveries, high-risk pregnancies, and gynaecology.</div>
+    </div>
+    <div class="doc-card">
+      <div class="doc-avatar">🦷</div>
+      <div class="doc-reg">Reg. No. A-29811</div>
+      <h3>Dr. Manjusha Patil</h3>
+      <div class="doc-spec">Dental Surgeon</div>
+      <div class="doc-divider"></div>
+      <div class="doc-qual">Dental Surgery Specialist<br>Providing comprehensive oral care, dental surgeries, and advanced dental treatments.</div>
+    </div>
+    <div class="doc-card">
+      <div class="doc-avatar">🩺</div>
+      <div class="doc-reg">Reg. No. A-2018/03/0645</div>
+      <h3>Dr. Snehal Patil</h3>
+      <div class="doc-spec">General Physician</div>
+      <div class="doc-divider"></div>
+      <div class="doc-qual">MBBS · General Medicine<br>Experienced in managing acute &amp; chronic illnesses, preventive care, and patient wellness.</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <div class="why-inner">
+    <div class="why-visual">
+      <div class="why-item"><div class="ic">🏆</div><h4>Expert Team</h4><p>4 specialist doctors across multiple disciplines</p></div>
+      <div class="why-item"><div class="ic">⏰</div><h4>24×7 Care</h4><p>Round the clock emergency and delivery services</p></div>
+      <div class="why-item"><div class="ic">🔬</div><h4>Modern Equipment</h4><p>Well-equipped OT, ICU &amp; diagnostic facilities</p></div>
+      <div class="why-item"><div class="ic">❤️</div><h4>Patient First</h4><p>Compassionate, patient-centred care always</p></div>
+    </div>
+    <div>
+      <span class="sec-tag">Why Choose Us</span>
+      <h2 class="sec-title">Healthcare You Can Trust &amp; Rely On</h2>
+      <p class="sec-desc">Shri R.M. Patil Multi Speciality Hospital has been serving the community with integrity and clinical excellence.</p>
+      <ul class="why-list">
+        <li>24×7 Normal Delivery &amp; C-Section (Caesarean) facilities</li>
+        <li>Bone and orthopaedic surgeries by experienced consultants</li>
+        <li>Dental surgery with modern dental equipment</li>
+        <li>Accident &amp; trauma care with immediate response</li>
+        <li>Qualified medical team with verified registration numbers</li>
+        <li>Centrally located for easy access in Chakur region</li>
+        <li>Affiliated pharmacy (Shiv Medical Stores) on premises</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <span class="sec-tag">Get In Touch</span>
+  <h2 class="sec-title">Book an Appointment</h2>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="c-icon">📍</div>
+        <div>
+          <h4>Address</h4>
+          <p>Manu-Madhav Plaza, SBI Bank Building,<br>Near Old Bus Stand, Chakur,<br>Dist. Latur, Maharashtra</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="c-icon">📞</div>
+        <div>
+          <h4>Phone</h4>
+          <a href="tel:02381299133">02381-299133</a><br>
+          <a href="tel:9421762599">94217 62599</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="c-icon">🕐</div>
+        <div>
+          <h4>Emergency Hours</h4>
+          <p>24 Hours · 7 Days a Week<br>Emergency &amp; Trauma always open</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="c-icon">💊</div>
+        <div>
+          <h4>In-House Pharmacy</h4>
+          <p>Shiv Medical Stores<br>Mo. 84213 07374</p>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h3>Request an Appointment</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Your first name"/>
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Your last name"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Mobile Number</label>
+        <input type="tel" placeholder="+91 00000 00000"/>
+      </div>
+      <div class="form-group">
+        <label>Department</label>
+        <select>
+          <option value="">Select Department</option>
+          <option>Orthopaedics — Dr. Rohan Patil</option>
+          <option>Obstetrics &amp; Gynaecology — Dr. Rahul Patil</option>
+          <option>Dental Surgery — Dr. Manjusha Patil</option>
+          <option>General Medicine — Dr. Snehal Patil</option>
+          <option>Emergency / Trauma Care</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message (Optional)</label>
+        <textarea placeholder="Briefly describe your concern…"></textarea>
+      </div>
+      <button class="submit-btn">📅 Request Appointment</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="fname">Shri R.M. Patil Multi Speciality Hospital</div>
+      <div class="fsub">&amp; Trauma Care · Prasuti Griha · Accident Hospital</div>
+      <p>Providing comprehensive healthcare services to the community with dedication, compassion, and clinical excellence across orthopaedics, obstetrics, dental, and general medicine.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Orthopaedics</a></li>
+        <li><a href="#services">Obstetrics &amp; Gynaecology</a></li>
+        <li><a href="#services">Dental Surgery</a></li>
+        <li><a href="#services">General Medicine</a></li>
+        <li><a href="#services">Trauma &amp; Accident Care</a></li>
+        <li><a href="#services">Normal Delivery</a></li>
+        <li><a href="#services">C-Section</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#doctors">Our Doctors</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Book Appointment</a></li>
+        <li><a href="tel:02381299133">Emergency: 02381-299133</a></li>
+        <li><a href="tel:9421762599">Mobile: 94217 62599</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Shri R.M. Patil Multi Speciality Hospital &amp; Trauma Care. All rights reserved.</p>
+    <p>Manu-Madhav Plaza, SBI Bank Building, Near Old Bus Stand, Chakur · 02381-299133</p>
+  </div>
+</footer>
+
+</body>
+</html>
